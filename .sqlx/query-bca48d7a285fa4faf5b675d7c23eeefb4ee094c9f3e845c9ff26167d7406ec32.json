@@ -1,0 +1,41 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT\n                u.username,\n                (SUM(s.duration_seconds) / 3600.0)::double precision AS \"total_hours!\",\n                COUNT(*) AS \"total_sessions!\",\n                (AVG(s.duration_seconds) / 3600.0)::double precision AS \"avg_hours_per_session!\"\n            FROM voice_sessions s\n            JOIN users u ON u.user_id = s.user_id\n            WHERE s.timestamp >= date_trunc($1, NOW())\n            GROUP BY u.user_id, u.username\n            ORDER BY SUM(s.duration_seconds) DESC\n            LIMIT $2\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "username",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "total_hours!",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 2,
+        "name": "total_sessions!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 3,
+        "name": "avg_hours_per_session!",
+        "type_info": "Float8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "bca48d7a285fa4faf5b675d7c23eeefb4ee094c9f3e845c9ff26167d7406ec32"
+}

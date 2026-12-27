@@ -1,21 +1,17 @@
-use std::sync::Arc;
-
-use crate::voice_stats::VoiceStats;
-use serenity::{
-    all::{Context, EventHandler, Ready, VoiceState},
-    async_trait,
-};
+use serenity::all::{Context, EventHandler, Ready, VoiceState, async_trait};
 use tracing::{debug, info, warn};
+
+use crate::sessions::VoiceSessions;
 
 pub mod voice_state_update;
 
 pub struct Handler {
-    voice_stats: Arc<VoiceStats>,
+    voice_sessions: VoiceSessions,
 }
 
 impl Handler {
-    pub fn new(voice_stats: Arc<VoiceStats>) -> Self {
-        Self { voice_stats }
+    pub fn new(voice_sessions: VoiceSessions) -> Self {
+        Self { voice_sessions }
     }
 }
 
@@ -47,7 +43,7 @@ impl EventHandler for Handler {
             debug!("New channel: {:?} (no previous state)", new.channel_id);
         }
 
-        match voice_state_update::voice_state_update(&self.voice_stats, ctx, old, new).await {
+        match voice_state_update::voice_state_update(&self.voice_sessions, ctx, old, new).await {
             Ok(_) => debug!("Voice state update processed successfully"),
             Err(e) => warn!("Encountered error: {:?}", e),
         }

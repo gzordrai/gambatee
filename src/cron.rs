@@ -6,14 +6,14 @@ use tracing::{error, info};
 
 use crate::{
     config::Stats,
+    database::{Database, StatsPeriod, UserStats},
     error::Result,
-    voice_stats::{StatsPeriod, UserStats, VoiceStats},
 };
 
 pub async fn setup_scheduler(
     http: Arc<Http>,
     settings: Stats,
-    voice_stats: Arc<VoiceStats>,
+    database: Database,
 ) -> Result<JobScheduler> {
     let scheduler = JobScheduler::new().await?;
 
@@ -22,7 +22,7 @@ pub async fn setup_scheduler(
             create_stats_job(
                 http.clone(),
                 settings.clone(),
-                voice_stats.clone(),
+                database.clone(),
                 StatsPeriod::Weekly,
             )
             .await?,
@@ -30,7 +30,7 @@ pub async fn setup_scheduler(
         .await?;
 
     scheduler
-        .add(create_stats_job(http, settings, voice_stats, StatsPeriod::Monthly).await?)
+        .add(create_stats_job(http, settings, database, StatsPeriod::Monthly).await?)
         .await?;
 
     Ok(scheduler)
@@ -39,7 +39,7 @@ pub async fn setup_scheduler(
 async fn create_stats_job(
     http: Arc<Http>,
     settings: Stats,
-    voice_stats: Arc<VoiceStats>,
+    database: Database,
     period: StatsPeriod,
 ) -> Result<Job> {
     let (schedule, title, log_prefix) = match period {
@@ -53,7 +53,7 @@ async fn create_stats_job(
 
     let job = Job::new_async(schedule, move |_, _| {
         let http = http.clone();
-        let voice_stats = voice_stats.clone();
+        let voice_stats = database.clone();
         let title = title.to_string();
         let log_prefix = log_prefix.to_string();
 
@@ -82,7 +82,11 @@ async fn create_stats_job(
 }
 
 fn create_stats_embed(title: &str, users: &[UserStats]) -> CreateEmbed {
-    let mut embed = CreateEmbed::new().title(title).color(0x5865F2).description("C'est l'heure de prendre la douche:").image("https://cdn.ronalbathrooms.com/assets_thumbnails/Magazine/2021/19008/image-thumb__19008__magazine-details-hero-img/378_high.avif");
+    let mut embed = CreateEmbed::new()
+        .title(title)
+        .color(0x5865F2)
+        .description("C'est l'heure de prendre la douche:")
+        .image("https://cdn.ronalbathrooms.com/assets_thumbnails/Magazine/2021/19008/image-thumb__19008__magazine-details-hero-img/378_high.avif");
 
     for (i, stat) in users.iter().enumerate() {
         embed = embed.field(

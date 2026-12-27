@@ -5,7 +5,7 @@ edition = "2024"
 
 [dependencies]
 chrono = "0.4.42"
-config = { version = "0.15.18", no-default-feature = true, features = ["toml"] }
+config = { version = "0.15.18", default-features = false, features = ["toml"] }
 rand = "0.9.2"
 serde = { version = "1.0.228", features = ["derive"] }
 serenity = { version = "0.12.4", features = [

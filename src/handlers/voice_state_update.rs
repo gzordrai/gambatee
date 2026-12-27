@@ -1,13 +1,12 @@
 use serenity::all::{ChannelId, ChannelType, Context, CreateChannel, GuildChannel, VoiceState};
 use tracing::{debug, warn};
 
-use crate::{config::Config, error::Result, voice_stats::VoiceStats};
+use crate::{config::Config, error::Result, sessions::VoiceSessions};
 
 const DEFAULT_CHANNEL_NAME: &str = "channel";
 
-#[derive(Debug)]
 struct VoiceStateTransition<'a> {
-    stats: &'a VoiceStats,
+    stats: &'a VoiceSessions,
     ctx: &'a Context,
     config: &'a Config,
     old_channel: Option<ChannelId>,
@@ -18,7 +17,7 @@ struct VoiceStateTransition<'a> {
 
 impl<'a> VoiceStateTransition<'a> {
     pub fn new(
-        stats: &'a VoiceStats,
+        stats: &'a VoiceSessions,
         ctx: &'a Context,
         config: &'a Config,
         old: Option<VoiceState>,
@@ -44,14 +43,14 @@ impl<'a> VoiceStateTransition<'a> {
                 self.handle_connection().await?;
             }
 
-            self.stats.user_joined(self.new_state.user_id).await;
+            self.stats.start(self.new_state.user_id).await;
         } else if self.is_leaving() && !self.is_leaving_afk() {
             self.handle_disconnection().await?;
 
             if let Some(old_state) = &self.old_state
                 && let Some(member) = &old_state.member
             {
-                self.stats.user_left(&member.user).await?;
+                self.stats.end(&member.user).await?;
             };
         } else if self.is_moving() {
             self.handle_move().await?;
@@ -142,15 +141,15 @@ impl<'a> VoiceStateTransition<'a> {
             self.handle_connection().await?;
 
             if self.is_leaving_afk() {
-                self.stats.user_joined(self.new_state.user_id).await;
+                self.stats.start(self.new_state.user_id).await;
             }
         } else if self.is_joining_afk() {
             if let Some(ref member) = self.new_state.member {
                 self.handle_disconnection().await?;
-                self.stats.user_left(&member.user).await?;
+                self.stats.end(&member.user).await?;
             }
         } else if self.is_leaving_afk() {
-            self.stats.user_joined(self.new_state.user_id).await;
+            self.stats.start(self.new_state.user_id).await;
         } else {
             self.handle_disconnection().await?;
         }
@@ -184,7 +183,7 @@ impl<'a> VoiceStateTransition<'a> {
 }
 
 pub async fn voice_state_update(
-    stats: &VoiceStats,
+    stats: &VoiceSessions,
     ctx: Context,
     old: Option<VoiceState>,
     new: VoiceState,
