@@ -1,14 +1,9 @@
-use std::str::FromStr;
-
 use poise::{Framework, FrameworkOptions};
-use serenity::Client;
-use serenity::all::GatewayIntents;
+use serenity::{Client, all::GatewayIntents};
 use tracing::{Level, info};
-use tracing_subscriber::FmtSubscriber;
 
 use crate::{
     config::Config,
-    cron::setup_scheduler,
     database::Database,
     error::Result,
     handlers::{Data, handle_event},
@@ -26,16 +21,11 @@ const DEFAULT_CONFIG_PATH: &str = "/etc/gambatee/config.toml";
 
 #[tokio::main]
 async fn main() -> Result<()> {
-    let subscriber = FmtSubscriber::builder()
-        .with_max_level(Level::INFO)
-        .finish();
-
-    tracing::subscriber::set_global_default(subscriber)?;
+    tracing_subscriber::fmt().with_max_level(Level::INFO).init();
 
     let token = std::env::var("DISCORD_TOKEN")?;
     let url = std::env::var("DATABASE_URL")?;
-    let config = Config::from_str(DEFAULT_CONFIG_PATH)?;
-    let intents = GatewayIntents::GUILDS | GatewayIntents::GUILD_VOICE_STATES;
+    let config = Config::load(DEFAULT_CONFIG_PATH)?;
     let database = Database::connect(&url).await?;
     let sessions = VoiceSessions::new(database.clone());
 
@@ -45,30 +35,27 @@ async fn main() -> Result<()> {
     let framework = Framework::builder()
         .options(FrameworkOptions {
             commands: vec![],
-            event_handler: |ctx, event| Box::pin(handle_event(ctx, event)),
+            event_handler: |framework, event| Box::pin(handle_event(framework, event)),
             ..Default::default()
         })
         .setup(move |ctx, ready, framework| {
-            let config = config.clone();
-
             Box::pin(async move {
                 info!("Logged in as {}", ready.user.name);
 
                 poise::builtins::register_globally(ctx, &framework.options().commands).await?;
 
-                Ok(Data::new(config, database.clone(), sessions))
+                Ok(Data::new(config, database, sessions))
             })
         })
         .build();
 
+    let intents = GatewayIntents::GUILDS | GatewayIntents::GUILD_VOICE_STATES;
     let mut client = Client::builder(&token, intents)
         .framework(framework)
         .await?;
 
-    let http = client.http.clone();
-    let scheduler = setup_scheduler(http, cron_config, cron_database).await?;
+    let _cron = cron::start(client.http.clone(), cron_config, cron_database).await?;
 
-    scheduler.start().await?;
     client.start().await?;
 
     Ok(())

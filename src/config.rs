@@ -1,9 +1,9 @@
-use std::str::FromStr;
-
-use config::{ConfigError, File};
+use config::File;
 use rand::{Rng, seq::IndexedRandom};
 use serde::Deserialize;
-use serenity::{all::ChannelId, prelude::TypeMapKey};
+use serenity::all::ChannelId;
+
+use crate::error::Result;
 
 type Names = Vec<String>;
 
@@ -15,21 +15,15 @@ pub struct Config {
     pub channels: Channels,
 }
 
-impl FromStr for Config {
-    type Err = ConfigError;
-
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let file = File::with_name(s);
-
-        config::Config::builder()
-            .add_source(file)
+impl Config {
+    pub fn load(path: &str) -> Result<Self> {
+        let config = config::Config::builder()
+            .add_source(File::with_name(path))
             .build()?
-            .try_deserialize::<Config>()
-    }
-}
+            .try_deserialize()?;
 
-impl TypeMapKey for Config {
-    type Value = Config;
+        Ok(config)
+    }
 }
 
 #[derive(Clone, Debug, Deserialize)]
