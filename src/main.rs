@@ -1,12 +1,17 @@
 use std::str::FromStr;
 
+use poise::{Framework, FrameworkOptions};
 use serenity::Client;
 use serenity::all::GatewayIntents;
-use tracing::Level;
+use tracing::{Level, info};
 use tracing_subscriber::FmtSubscriber;
 
 use crate::{
-    config::Config, cron::setup_scheduler, database::Database, error::Result, handlers::Handler,
+    config::Config,
+    cron::setup_scheduler,
+    database::Database,
+    error::Result,
+    handlers::{Data, handle_event},
     sessions::VoiceSessions,
 };
 
@@ -32,26 +37,39 @@ async fn main() -> Result<()> {
     let config = Config::from_str(DEFAULT_CONFIG_PATH)?;
     let intents = GatewayIntents::GUILDS | GatewayIntents::GUILD_VOICE_STATES;
     let database = Database::connect(&url).await?;
-    let voice_sessions = VoiceSessions::new(database.clone());
+    let sessions = VoiceSessions::new(database.clone());
+
+    let cron_config = config.stats.clone();
+    let cron_database = database.clone();
+
+    let framework = Framework::builder()
+        .options(FrameworkOptions {
+            commands: vec![],
+            event_handler: |ctx, event| Box::pin(handle_event(ctx, event)),
+            ..Default::default()
+        })
+        .setup(move |ctx, ready, framework| {
+            let config = config.clone();
+
+            Box::pin(async move {
+                info!("Logged in as {}", ready.user.name);
+
+                poise::builtins::register_globally(ctx, &framework.options().commands).await?;
+
+                Ok(Data::new(config, database.clone(), sessions))
+            })
+        })
+        .build();
 
     let mut client = Client::builder(&token, intents)
-        .event_handler(Handler::new(voice_sessions.clone()))
+        .framework(framework)
         .await?;
 
     let http = client.http.clone();
-
-    init_voice_session(&client, &config).await;
-
-    let scheduler = setup_scheduler(http, config.stats, database).await?;
+    let scheduler = setup_scheduler(http, cron_config, cron_database).await?;
 
     scheduler.start().await?;
     client.start().await?;
 
     Ok(())
-}
-
-async fn init_voice_session(client: &Client, config: &Config) {
-    let mut data = client.data.write().await;
-
-    data.insert::<Config>(config.clone());
 }
