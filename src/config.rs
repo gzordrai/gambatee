@@ -4,6 +4,8 @@ use serde::Deserialize;
 use serenity::all::ChannelId;
 
 use crate::error::Result;
+#[cfg(feature = "wrap")]
+use crate::wrap::WrapConfig;
 
 type Names = Vec<String>;
 
@@ -13,6 +15,8 @@ pub struct Config {
     pub stats: Stats,
     pub drop_rates: DropRates,
     pub channels: Channels,
+    #[cfg(feature = "wrap")]
+    pub wrap: WrapConfig,
 }
 
 impl Config {

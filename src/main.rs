@@ -10,12 +10,15 @@ use crate::{
     sessions::VoiceSessions,
 };
 
+mod commands;
 mod config;
 mod cron;
 mod database;
 mod error;
 mod handlers;
 mod sessions;
+#[cfg(feature = "wrap")]
+mod wrap;
 
 const DEFAULT_CONFIG_PATH: &str = "/etc/gambatee/config.toml";
 
@@ -34,7 +37,10 @@ async fn main() -> Result<()> {
 
     let framework = Framework::builder()
         .options(FrameworkOptions {
-            commands: vec![],
+            commands: vec![
+                #[cfg(feature = "wrap")]
+                commands::wrap(),
+            ],
             event_handler: |framework, event| Box::pin(handle_event(framework, event)),
             ..Default::default()
         })
