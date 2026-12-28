@@ -22,6 +22,22 @@ pub enum Error {
 
     #[error("Job scheduler error: {0}")]
     JobScheduler(#[from] tokio_cron_scheduler::JobSchedulerError),
+
+    #[cfg(feature = "wrap")]
+    #[error(transparent)]
+    Template(#[from] askama::Error),
+
+    #[cfg(feature = "wrap")]
+    #[error(transparent)]
+    Svg(#[from] resvg::usvg::Error),
+
+    #[cfg(feature = "wrap")]
+    #[error("could not create the wrap image: {0}")]
+    Image(String),
+
+    #[cfg(feature = "wrap")]
+    #[error(transparent)]
+    Join(#[from] tokio::task::JoinError),
 }
 
 impl From<serenity::Error> for Error {

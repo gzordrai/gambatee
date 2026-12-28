@@ -4,9 +4,12 @@ version = "0.1.1"
 edition = "2024"
 
 [dependencies]
-chrono = "0.4.42"
-config = { version = "0.15.18", no-default-feature = true, features = ["toml"] }
+askama = { version = "0.16.1", optional = true }
+base64 = { version = "0.23.1", optional = true }
+config = { version = "0.15.18", default-features = false, features = ["toml"] }
+poise = "0.7.1"
 rand = "0.9.2"
+resvg = { version = "0.51.0", optional = true }
 serde = { version = "1.0.228", features = ["derive"] }
 serenity = { version = "0.12.4", features = [
   "cache",
@@ -14,13 +17,13 @@ serenity = { version = "0.12.4", features = [
   "gateway",
   "model",
 ] }
-sqlx = { version = "0.8.6", features = [
-  "chrono",
-  "postgres",
-  "runtime-tokio-native-tls",
-] }
+sqlx = { version = "0.8.6", features = ["runtime-tokio", "postgres"] }
 thiserror = "2.0.17"
 tokio = { version = "1.47.1", features = ["full"] }
 tokio-cron-scheduler = "0.15.1"
 tracing = "0.1.44"
 tracing-subscriber = "0.3.22"
+
+[features]
+default = []
+wrap = ["dep:askama", "dep:base64", "dep:resvg"]

@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="{{ self.rarity().class() }}" width="900" height="1260" viewBox="0 0 900 1260">
+<style>
+  /* gold: default colors */
+  .frame1 { stop-color: #F6DB8C }
+  .frame2 { stop-color: #94641B }
+  .frame3 { stop-color: #DBA941 }
+  .frame4 { stop-color: #7A5015 }
+  .frame5 { stop-color: #EAC569 }
+  .leather { fill: #662814 }
+  .scene1 { stop-color: #C9CB4E }
+  .scene2 { stop-color: #7F9438 }
+  .scene3 { stop-color: #40582B }
+  .ribbon1 { stop-color: #C99A45 }
+  .ribbon2 { stop-color: #EFCF80 }
+  .ribbon3 { stop-color: #E3BC68 }
+  .ribbon4 { stop-color: #EBC878 }
+  .ribbon5 { stop-color: #BE8A3A }
+  .ribbon-fold { fill: #6B2A16 }
+  .parchment { fill: #E8C97E }
+  .nugget { fill: #E9B53C }
+  .nugget-highlight { fill: #FFE08A }
+  .light-text { fill: #FFE9AE }
+  .ribbon-tail { fill: #BE8A3A }
+  .fumes { stroke: #E6E58A; opacity: 0.36 }
+  .stars { opacity: 0 }
+
+  /* iron */
+  .iron .frame1 { stop-color: #A39E99 }
+  .iron .frame2 { stop-color: #3B3735 }
+  .iron .frame3 { stop-color: #6E6966 }
+  .iron .frame4 { stop-color: #2B2826 }
+  .iron .frame5 { stop-color: #837E7A }
+  .iron .leather { fill: #2C383F }
+  .iron .scene1 { stop-color: #C3D0D4 }
+  .iron .scene2 { stop-color: #80949B }
+  .iron .scene3 { stop-color: #46575F }
+  .iron .ribbon1 { stop-color: #8E979B }
+  .iron .ribbon2 { stop-color: #DDE2E4 }
+  .iron .ribbon3 { stop-color: #BCC4C7 }
+  .iron .ribbon4 { stop-color: #CDD4D6 }
+  .iron .ribbon5 { stop-color: #7E878B }
+  .iron .ribbon-fold { fill: #3A4449 }
+  .iron .parchment { fill: #D3DADC }
+  .iron .nugget { fill: #AEB7BA }
+  .iron .nugget-highlight { fill: #EEF2F3 }
+  .iron .light-text { fill: #EAF0F2 }
+  .iron .ribbon-tail { fill: #7E878B }
+  .iron .fumes { stroke: #E6E58A; opacity: 0 }
+  .iron .stars { opacity: 0 }
+
+  /* bronze */
+  .bronze .frame1 { stop-color: #D08B58 }
+  .bronze .frame2 { stop-color: #5A3118 }
+  .bronze .frame3 { stop-color: #9C5C32 }
+  .bronze .frame4 { stop-color: #40210F }
+  .bronze .frame5 { stop-color: #B0713F }
+  .bronze .leather { fill: #33351D }
+  .bronze .scene1 { stop-color: #E0BC82 }
+  .bronze .scene2 { stop-color: #A9803F }
+  .bronze .scene3 { stop-color: #5E4220 }
+  .bronze .ribbon1 { stop-color: #A5622F }
+  .bronze .ribbon2 { stop-color: #E8B07C }
+  .bronze .ribbon3 { stop-color: #CC8A50 }
+  .bronze .ribbon4 { stop-color: #DE9F66 }
+  .bronze .ribbon5 { stop-color: #93532A }
+  .bronze .ribbon-fold { fill: #4A200F }
+  .bronze .parchment { fill: #E9C5A0 }
+  .bronze .nugget { fill: #CC8A50 }
+  .bronze .nugget-highlight { fill: #F5CFA8 }
+  .bronze .light-text { fill: #FFE3C4 }
+  .bronze .ribbon-tail { fill: #93532A }
+  .bronze .fumes { stroke: #E6E58A; opacity: 0.3 }
+  .bronze .stars { opacity: 0 }
+
+  /* cosmic */
+  .cosmic .frame1 { stop-color: #9C8CF0 }
+  .cosmic .frame2 { stop-color: #2B1E5E }
+  .cosmic .frame3 { stop-color: #5F4ABF }
+  .cosmic .frame4 { stop-color: #190F3D }
+  .cosmic .frame5 { stop-color: #8570E0 }
+  .cosmic .leather { fill: #170D38 }
+  .cosmic .scene1 { stop-color: #4A35A0 }
+  .cosmic .scene2 { stop-color: #241660 }
+  .cosmic .scene3 { stop-color: #0C0628 }
+  .cosmic .ribbon1 { stop-color: #6FA834 }
+  .cosmic .ribbon2 { stop-color: #D8F28F }
+  .cosmic .ribbon3 { stop-color: #B0DD5E }
+  .cosmic .ribbon4 { stop-color: #C9EC7C }
+  .cosmic .ribbon5 { stop-color: #639A2C }
+  .cosmic .ribbon-fold { fill: #28460F }
+  .cosmic .parchment { fill: #DAD4F6 }
+  .cosmic .nugget { fill: #B0DD5E }
+  .cosmic .nugget-highlight { fill: #EDFBC4 }
+  .cosmic .light-text { fill: #EAE4FF }
+  .cosmic .ribbon-tail { fill: #639A2C }
+  .cosmic .fumes { stroke: #B0DD5E; opacity: 0.55 }
+  .cosmic .stars { opacity: 1 }
+</style>
+
+<g id="background">
+<rect width="900" height="1260" fill="#171210"/>
+<defs><linearGradient id="frame-gradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="frame1"/><stop offset="0.18" class="frame2"/><stop offset="0.45" class="frame3"/><stop offset="0.7" class="frame4"/><stop offset="1" class="frame5"/></linearGradient>
+<radialGradient id="scene-gradient" cx="0.5" cy="0.55" r="0.75"><stop offset="0" class="scene1"/><stop offset="0.6" class="scene2"/><stop offset="1" class="scene3"/></radialGradient>
+<clipPath id="scene-clip"><path d="M64 160 H836 V716 H64Z"/></clipPath></defs>
+<rect x="14" y="14" width="872" height="1232" rx="44" fill="url(#frame-gradient)" stroke="#0B0706" stroke-width="8"/>
+<rect x="24" y="24" width="852" height="1212" rx="36" fill="none" stroke="#C9C3BD" stroke-width="3" opacity="0.5"/>
+<rect x="44" y="44" width="812" height="1172" rx="22" class="leather" stroke="#0B0706" stroke-width="7"/>
+<path d="M64 160 H836 V716 H64Z" fill="url(#scene-gradient)" stroke="#0B0706" stroke-width="8"/>
+<path d="M199 487L202.5 498.6L214 502L202.5 504.9L199 516L196.2 504.9L185 502L196.2 498.6ZM286 570L287.4 574.0L291 575L287.4 576.1L286 580L285.3 576.1L282 575L285.3 574.0ZM680 411L681.7 415.6L687 417L681.7 418.4L680 423L678.9 418.4L674 417L678.9 415.6ZM471 546L471.3 548.2L474 549L471.3 549.6L471 552L469.9 549.6L467 549L469.9 548.2ZM354 449L354.2 451.1L357 452L354.2 452.5L354 455L352.8 452.5L350 452L352.8 451.1ZM184 528L185.1 530.4L188 531L185.1 531.8L184 534L183.7 531.8L181 531L183.7 530.4ZM595 366L598.2 377.7L609 381L598.2 384.0L595 395L591.9 384.0L581 381L591.9 377.7ZM652 362L653.5 365.4L657 366L653.5 367.5L652 371L651.4 367.5L648 366L651.4 365.4ZM101 324L102.5 328.2L106 329L102.5 330.3L101 334L100.4 330.3L97 329L100.4 328.2ZM595 477L596.1 481.1L600 482L596.1 483.2L595 487L594.0 483.2L590 482L594.0 481.1ZM93 523L94.1 525.5L97 526L94.1 526.9L93 529L92.7 526.9L90 526L92.7 525.5ZM169 611L170.5 614.5L174 616L170.5 616.6L169 620L168.4 616.6L165 616L168.4 614.5ZM197 515L197.6 519.2L201 520L197.6 521.3L197 525L195.5 521.3L192 520L195.5 519.2ZM439 258L439.3 260.6L442 261L439.3 262.0L439 265L437.9 262.0L435 261L437.9 260.6ZM428 561L428.2 563.3L431 564L428.2 564.7L428 567L426.8 564.7L424 564L426.8 563.3ZM660 257L662.8 268.5L674 272L662.8 274.8L660 286L656.5 274.8L645 272L656.5 268.5ZM641 530L642.0 535.2L647 537L642.0 538.0L641 543L639.2 538.0L634 537L639.2 535.2ZM816 200L817.0 204.5L822 206L817.0 207.3L816 212L814.2 207.3L809 206L814.2 204.5ZM432 564L433.0 566.6L435 567L433.0 568.0L432 571L431.6 568.0L429 567L431.6 566.6ZM331 235L332.6 240.5L338 242L332.6 243.3L331 248L329.8 243.3L325 242L329.8 240.5ZM382 342L383.4 345.5L387 347L383.4 347.6L382 351L381.3 347.6L378 347L381.3 345.5ZM451 319L452.1 322.9L456 324L452.1 325.0L451 329L450.0 325.0L446 324L450.0 322.9ZM365 182L365.9 184.1L368 185L365.9 185.5L365 188L364.5 185.5L362 185L364.5 184.1ZM195 509L195.9 513.2L200 514L195.9 515.3L195 519L193.8 515.3L190 514L193.8 513.2ZM78 199L79.5 204.1L85 206L79.5 206.9L78 212L76.7 206.9L72 206L76.7 204.1ZM636 272L637.0 276.7L642 278L637.0 279.5L636 285L634.2 279.5L629 278L634.2 276.7ZM314 637L315.0 639.7L318 640L315.0 641.1L314 644L313.6 641.1L311 640L313.6 639.7ZM211 249L212.2 252.3L216 253L212.2 254.4L211 258L210.1 254.4L206 253L210.1 252.3ZM700 324L701.0 329.5L706 331L701.0 332.3L700 337L698.2 332.3L693 331L698.2 329.5ZM771 286L772.1 288.8L775 289L772.1 290.2L771 293L770.7 290.2L768 289L770.7 288.8ZM125 556L126.2 559.9L130 561L126.2 562.0L125 566L124.1 562.0L120 561L124.1 559.9ZM356 484L359.6 495.5L371 499L359.6 501.8L356 513L353.3 501.8L342 499L353.3 495.5ZM465 483L465.4 485.8L468 487L465.4 487.2L465 490L464.0 487.2L462 487L464.0 485.8ZM380 630L383.6 641.6L395 645L383.6 647.9L380 659L377.3 647.9L366 645L377.3 641.6ZM518 589L518.8 593.1L523 594L518.8 595.2L518 599L516.7 595.2L513 594L516.7 593.1ZM455 488L455.3 490.1L458 491L455.3 491.5L455 494L453.9 491.5L451 491L453.9 490.1ZM197 200L198.4 204.1L202 205L198.4 206.2L197 210L196.3 206.2L193 205L196.3 204.1ZM655 398L655.9 401.9L660 403L655.9 404.0L655 408L653.8 404.0L650 403L653.8 401.9ZM115 291L116.1 294.3L120 295L116.1 296.4L115 300L114.0 296.4L110 295L114.0 294.3ZM102 286L103.1 289.8L107 291L103.1 291.9L102 296L101.0 291.9L97 291L101.0 289.8ZM128 330L128.6 332.9L131 334L128.6 334.3L128 337L127.2 334.3L125 334L127.2 332.9ZM812 524L812.7 527.5L816 529L812.7 529.6L812 533L810.6 529.6L807 529L810.6 527.5ZM113 224L116.1 235.6L127 239L116.1 241.9L113 253L109.8 241.9L99 239L109.8 235.6ZM469 517L469.9 519.6L472 520L469.9 521.0L469 523L468.5 521.0L466 520L468.5 519.6ZM789 597L789.8 600.9L794 602L789.8 603.0L789 607L787.7 603.0L784 602L787.7 600.9ZM671 587L672.2 591.9L677 593L672.2 594.7L671 600L669.4 594.7L664 593L669.4 591.9ZM654 399L655.1 402.5L659 404L655.1 404.6L654 408L653.0 404.6L649 404L653.0 402.5ZM306 423L307.4 426.4L311 427L307.4 428.5L306 432L305.3 428.5L302 427L305.3 426.4ZM180 512L181.3 515.5L185 517L181.3 517.6L180 521L179.2 517.6L175 517L179.2 515.5ZM589 625L589.3 627.3L592 628L589.3 628.7L589 631L587.9 628.7L585 628L587.9 627.3ZM274 325L274.5 327.2L277 328L274.5 328.6L274 331L273.1 328.6L271 328L273.1 327.2ZM713 447L714.1 450.3L718 451L714.1 452.4L713 456L712.0 452.4L708 451L712.0 450.3ZM587 528L587.7 530.6L590 531L587.7 532.0L587 534L586.3 532.0L584 531L586.3 530.6ZM176 214L176.6 216.6L179 217L176.6 218.0L176 221L175.2 218.0L173 217L175.2 216.6ZM216 476L216.3 478.1L219 479L216.3 479.5L216 482L214.9 479.5L212 479L214.9 478.1ZM130 224L130.8 227.9L135 229L130.8 230.0L130 234L128.7 230.0L125 229L128.7 227.9ZM171 425L171.7 428.4L175 429L171.7 430.5L171 434L169.6 430.5L166 429L169.6 428.4ZM372 590L373.8 595.0L379 596L373.8 597.8L372 603L371.0 597.8L366 596L371.0 595.0ZM200 255L201.3 258.9L205 260L201.3 261.0L200 265L199.2 261.0L195 260L199.2 258.9ZM227 525L227.5 527.0L230 528L227.5 528.4L227 531L226.1 528.4L224 528L226.1 527.0Z" fill="#FFFFFF" class="stars"/><g clip-path="url(#scene-clip)"><g fill="none" class="fumes" stroke-width="20" stroke-linecap="round" transform="translate(0 160)"><path d="M110 560C144 525 144 489 110 452C76 417 76 382 110 345C144 310 144 274 110 238C76 202 76 167 110 130"/><path d="M190 560C234 519 234 478 190 435C146 394 146 352 190 310C234 269 234 228 190 185C146 144 146 102 190 60"/><path d="M330 560C360 515 360 471 330 425C300 380 300 336 330 290C360 245 360 201 330 155C300 110 300 66 330 20"/><path d="M470 560C516 515 516 471 470 425C424 380 424 336 470 290C516 245 516 201 470 155C424 110 424 66 470 20"/><path d="M700 560C740 518 740 476 700 432C660 390 660 348 700 305C740 263 740 221 700 178C660 135 660 93 700 50"/><path d="M790 560C820 524 820 487 790 450C760 414 760 377 790 340C820 304 820 267 790 230C760 194 760 157 790 120"/></g></g>
+<g fill="#8F8A86" stroke="#0B0706" stroke-width="5"><circle cx="64" cy="64" r="15"/><circle cx="836" cy="64" r="15"/><circle cx="64" cy="1196" r="15"/><circle cx="836" cy="1196" r="15"/></g>
+<rect x="64" y="838" width="772" height="238" class="parchment" stroke="#0B0706" stroke-width="7"/>
+<path d="M746 66 L806 60 L836 96 L818 138 L758 146 L726 108Z" class="nugget" stroke="#0B0706" stroke-width="7" stroke-linejoin="round"/>
+<path d="M746 66 L806 60 L836 96 L818 90 L798 72 L756 78 L738 108 L726 108Z" class="nugget-highlight"/>
+<circle cx="138" cy="102" r="43" fill="#1A0E09" stroke="#0B0706" stroke-width="6"/>
+<g transform="translate(320 1196)"><path d="M22 4H238L256 26L238 48H22L4 26Z" class="nugget" stroke="#0B0706" stroke-width="7" stroke-linejoin="round"/></g>
+<image id="logo" x="196" y="166" width="508" height="508" href="{{ self.logo()|safe }}"/>
+<g transform="translate(24 656)"><defs><linearGradient id="ribbon-gradient" x1="0" y1="0" x2="1" y2="0.25"><stop offset="0" class="ribbon1"/><stop offset="0.22" class="ribbon2"/><stop offset="0.55" class="ribbon3"/><stop offset="0.8" class="ribbon4"/><stop offset="1" class="ribbon5"/></linearGradient></defs><g stroke="#140A07" stroke-width="9" stroke-linejoin="round"><path d="M130 42 L130 174 L4 178 L34 155 L4 133 L34 110 L4 87 L34 65 L4 42Z" class="ribbon-tail"/><path d="M72 148 L130 174 L130 136Z" class="ribbon-fold"/><path d="M722 42 L722 174 L848 178 L818 155 L848 133 L818 110 L848 87 L818 65 L848 42Z" class="ribbon-tail"/><path d="M780 148 L722 174 L722 136Z" class="ribbon-fold"/><path d="M72 14 Q426.0 -14 780 14 L780 150 Q426.0 122 72 150Z" fill="url(#ribbon-gradient)"/></g><path d="M86 27 Q426.0 0 766 27" fill="none" stroke="#FFF0BD" stroke-width="3" opacity="0.75"/><path d="M86 136 Q426.0 109 766 136" fill="none" stroke="#140A07" stroke-width="3" opacity="0.7"/></g>
+<g transform="translate(90 1100)"><rect x="0" y="0" width="720" height="22" fill="#2A0F07" stroke="#0B0706" stroke-width="6"/></g>
+</g>
+
+<g id="fields" font-family="'Alegreya Sans', sans-serif" font-weight="500">
+<clipPath id="avatar-clip"><circle cx="138" cy="102" r="40"/></clipPath>
+<image id="avatar" x="98" y="62" width="80" height="80" clip-path="url(#avatar-clip)" preserveAspectRatio="xMidYMid slice" href="{{ avatar }}"/>
+<text id="username" x="200" y="124" font-family="'Grenze Gotisch', serif" font-weight="700" font-size="{{ wrap.username_size() }}" class="light-text">{{ wrap.username }}</text>
+<text id="rank" x="781" y="116" text-anchor="middle" font-weight="800" font-size="42" fill="#1A0E09">{{ wrap.rank }}<tspan font-size="24" dy="-13">{{ wrap.rank_suffix() }}</tspan></text>
+{% if let Some(level) = level -%}
+<g font-family="'Grenze Gotisch', serif" font-weight="700" font-size="60" fill="#1A0E09" text-anchor="middle">
+<text id="title_line1" x="450" y="713">{{ level.title.line1 }}</text>
+<text id="title_line2" x="450" y="769">{{ level.title.line2 }}</text>
+</g>
+{%- endif %}
+<g font-size="29" fill="#1A0E09">
+{% if let Some(badge) = badge -%}
+<text id="badge" x="90" y="884"><tspan font-weight="800">{{ badge.name }}.</tspan> Pic d’odeur à {{ wrap.peak_hour }} h.</text>
+<text id="badge_text" x="90" y="920" font-style="italic">{{ badge.text }}</text>
+{%- else -%}
+<text id="peak_hour" x="90" y="884"><tspan font-weight="800">Pic d’odeur</tspan> à {{ wrap.peak_hour }} h.</text>
+{%- endif %}
+<text id="voice_time" x="90" y="966"><tspan font-weight="800">Macération.</tspan> {{ wrap.hours_text() }} h en {{ wrap.sessions_text() }}. Record : {{ wrap.record_text() }}, le {{ wrap.record_date_text() }}.</text>
+<text id="server_rank" x="90" y="1012"><tspan font-weight="800">Rayonnement.</tspan> {{ wrap.rank }}{{ wrap.rank_suffix() }} du serveur.</text>
+</g>
+{% if let Some(level) = level -%}
+<rect id="progress" x="90" y="1100" width="{{ level.progress_width() }}" height="22" class="nugget"/><rect id="progress_highlight" x="90" y="1100" width="{{ level.progress_width() }}" height="6" fill="#FFF0BD" opacity="0.8"/>
+<g font-size="23" class="light-text">
+{% if let Some(next) = level.next -%}
+<text id="next_title" x="90" y="1154" font-weight="800" font-size="27">{{ next.line1 }} {{ next.line2 }}</text>
+<text id="next_title_text" x="90" y="1180">Encore {{ level.hours_until(next) }} h sans douche avant l’évolution suivante</text>
+{%- else -%}
+<text id="next_title" x="90" y="1154" font-weight="800" font-size="27">Évolution finale atteinte</text>
+<text id="next_title_text" x="90" y="1180">Plus aucun savon ne peut rien pour toi.</text>
+{%- endif %}
+</g>
+{%- endif %}
+<g font-size="23" class="light-text">
+<text id="wins_line1" x="810" y="1154" text-anchor="end"><tspan font-weight="800" font-size="27">{{ wrap.weekly_wins }} fois</tspan> puant de la</text>
+<text id="wins_line2" x="810" y="1180" text-anchor="end">semaine, <tspan font-weight="800">{{ wrap.monthly_wins }}</tspan> du mois</text>
+</g>
+<g text-anchor="middle" font-weight="800" font-size="27" fill="#1A0E09">
+<text id="rarity" x="450" y="1230">{{ self.rarity().label() }}</text>
+</g>
+</g>
+</svg>
