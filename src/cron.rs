@@ -98,8 +98,8 @@ impl Cron {
 
 fn create_stats_embed(period: StatsPeriod, users: &[UserStats]) -> CreateEmbed {
     let title = match period {
-        StatsPeriod::Weekly => "Statistiques de la semaine",
-        StatsPeriod::Monthly => "Statistiques du mois",
+        StatsPeriod::Weekly => "Les puants de la semaine",
+        StatsPeriod::Monthly => "Les puants du mois",
     };
 
     let description = if users.is_empty() {
