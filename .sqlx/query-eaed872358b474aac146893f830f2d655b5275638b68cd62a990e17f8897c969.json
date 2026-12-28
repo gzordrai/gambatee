@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                INSERT INTO voice_sessions (user_id, duration_seconds, timestamp)\n                VALUES ($1, $2, NOW())\n                ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "eaed872358b474aac146893f830f2d655b5275638b68cd62a990e17f8897c969"
+}

@@ -1,0 +1,77 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH year_sessions AS (\n    SELECT\n        user_id,\n        duration_seconds,\n        timestamp AT TIME ZONE 'Europe/Paris' AS ended_at\n    FROM voice_sessions\n    WHERE timestamp >= make_timestamptz($2, 1, 1, 0, 0, 0, 'Europe/Paris')\n      AND timestamp < make_timestamptz($2 + 1, 1, 1, 0, 0, 0, 'Europe/Paris')\n),\ntotals AS (\n    SELECT\n        user_id,\n        SUM(duration_seconds)::BIGINT AS total_seconds,\n        COUNT(*) AS sessions,\n        RANK() OVER (ORDER BY SUM(duration_seconds) DESC) AS rank\n    FROM year_sessions\n    GROUP BY user_id\n),\nweekly AS (\n    SELECT\n        user_id,\n        RANK() OVER (\n            PARTITION BY date_trunc('week', ended_at)\n            ORDER BY SUM(duration_seconds) DESC\n        ) AS rank\n    FROM year_sessions\n    WHERE ended_at < date_trunc('week', NOW() AT TIME ZONE 'Europe/Paris')\n    GROUP BY user_id, date_trunc('week', ended_at)\n),\nmonthly AS (\n    SELECT\n        user_id,\n        RANK() OVER (\n            PARTITION BY date_trunc('month', ended_at)\n            ORDER BY SUM(duration_seconds) DESC\n        ) AS rank\n    FROM year_sessions\n    WHERE ended_at < date_trunc('month', NOW() AT TIME ZONE 'Europe/Paris')\n    GROUP BY user_id, date_trunc('month', ended_at)\n),\nrecord AS (\n    SELECT duration_seconds, ended_at\n    FROM year_sessions\n    WHERE user_id = $1\n    ORDER BY duration_seconds DESC, ended_at\n    LIMIT 1\n),\npeak AS (\n    SELECT EXTRACT(HOUR FROM present_at)::INT AS hour\n    FROM year_sessions,\n        generate_series(\n            date_trunc('hour', ended_at - duration_seconds * INTERVAL '1 second'),\n            ended_at,\n            INTERVAL '1 hour'\n        ) AS present_at\n    WHERE user_id = $1\n    GROUP BY 1\n    ORDER BY COUNT(*) DESC, 1\n    LIMIT 1\n)\nSELECT\n    u.username,\n    t.total_seconds AS \"total_seconds!\",\n    t.sessions AS \"sessions!\",\n    t.rank AS \"rank!\",\n    r.duration_seconds AS \"record_seconds!\",\n    EXTRACT(DAY FROM r.ended_at)::INT AS \"record_day!\",\n    EXTRACT(MONTH FROM r.ended_at)::INT AS \"record_month!\",\n    p.hour AS \"peak_hour!\",\n    (SELECT COUNT(*) FROM weekly w WHERE w.user_id = $1 AND w.rank = 1) AS \"weekly_wins!\",\n    (SELECT COUNT(*) FROM monthly m WHERE m.user_id = $1 AND m.rank = 1) AS \"monthly_wins!\"\nFROM totals t\nJOIN users u ON u.user_id = t.user_id\nCROSS JOIN record r\nCROSS JOIN peak p\nWHERE t.user_id = $1\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "username",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "total_seconds!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "sessions!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 3,
+        "name": "rank!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 4,
+        "name": "record_seconds!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 5,
+        "name": "record_day!",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 6,
+        "name": "record_month!",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 7,
+        "name": "peak_hour!",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 8,
+        "name": "weekly_wins!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 9,
+        "name": "monthly_wins!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int4"
+      ]
+    },
+    "nullable": [
+      false,
+      null,
+      null,
+      null,
+      false,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "9c0abcf43ab652b6b8f652dba6ca16e4425bb904fa5fbd379f4847fac328d35f"
+}
