@@ -12,9 +12,9 @@ use crate::{
 pub mod voice_state_update;
 
 pub struct Data {
-    config: Config,
-    database: Database,
-    sessions: VoiceSessions,
+    pub config: Config,
+    pub database: Database,
+    pub sessions: VoiceSessions,
 }
 
 impl Data {
