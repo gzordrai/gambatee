@@ -4,9 +4,13 @@ use crate::error::Result;
 
 mod user;
 mod voice;
+#[cfg(feature = "wrap")]
+mod wrap;
 
 pub use user::UserId;
 pub use voice::{StatsPeriod, UserStats};
+#[cfg(feature = "wrap")]
+pub use wrap::Wrap;
 
 #[derive(Clone)]
 pub struct Database {
