@@ -2,6 +2,7 @@ use std::sync::Arc;
 
 use serenity::{
     all::{CreateEmbed, CreateMessage, Http},
+    builder::CreateEmbedFooter,
     model::id::ChannelId,
 };
 use tokio_cron_scheduler::{Job, JobScheduler};
@@ -125,4 +126,7 @@ fn create_stats_embed(period: StatsPeriod, users: &[UserStats]) -> CreateEmbed {
         .color(0x5865F2)
         .image(STATS_IMAGE)
         .fields(fields)
+        .footer(CreateEmbedFooter::new(
+            "GDPR: You can request deletion of your data at any time using /delete.",
+        ))
 }

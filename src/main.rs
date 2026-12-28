@@ -38,6 +38,7 @@ async fn main() -> Result<()> {
     let framework = Framework::builder()
         .options(FrameworkOptions {
             commands: vec![
+                commands::delete(),
                 #[cfg(feature = "wrap")]
                 commands::wrap(),
             ],
