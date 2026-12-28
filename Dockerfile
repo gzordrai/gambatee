@@ -1,29 +1,33 @@
-FROM rust:1.91.1-alpine AS builder
+FROM rust:1.100.1-alpine AS builder
 
 RUN apk add --no-cache \
     build-base \
-    ca-certificates \
     openssl-dev \
     openssl-libs-static \
-    musl-dev \
     pkgconfig
 
 WORKDIR /app
 
 COPY . .
 
-RUN cargo build --release --no-default-features
+ARG FEATURES=""
+ENV SQLX_OFFLINE=true
+
+RUN --mount=type=cache,target=/usr/local/cargo/registry \
+    --mount=type=cache,target=/app/target \
+    cargo build --release --no-default-features --features "$FEATURES" \
+    && cp target/release/gambatee /gambatee
 
 FROM alpine:latest
 
 RUN apk add --no-cache \
     ca-certificates \
-    openssl
+    font-noto \
+    font-noto-emoji \
+    && adduser -D -H gambatee
 
-WORKDIR /usr/local/bin
+COPY --from=builder /gambatee /usr/local/bin/gambatee
 
-COPY --from=builder /app/target/release/gambatee .
-
-RUN mkdir -p /etc/gambatee
+USER gambatee
 
 ENTRYPOINT ["/usr/local/bin/gambatee"]
